@@ -1,0 +1,22 @@
+/* v3.5: both columns get real width, balanced full-card padding and no clipping. */
+.app-shell:has(.entry){width:100%;max-width:1440px}
+.entry{
+ width:min(100%,1150px);max-width:none;min-height:0;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+ gap:clamp(28px,5vw,76px);align-items:center;margin:0 auto;padding:clamp(24px,5vh,54px) 0;
+}
+.entry-teams,.entry-form{min-width:0;width:100%;max-width:none}
+.app-shell:not(.immersive-arena) .entry-form{
+ padding:clamp(24px,3.2vw,44px);
+ border:1px solid #485362;border-radius:16px;
+ background:#1c2635;box-shadow:0 16px 44px #0002;
+ overflow:visible;align-self:center;
+}
+.entry-form form,.entry-form label,.entry-form form input,.entry-form form select,.entry-form form button{width:100%;max-width:none;min-width:0}
+.entry-form input,.entry-form select{display:block;box-sizing:border-box;min-height:46px;}
+.entry-form .wide{min-height:46px}
+.entry-form .switch-form{line-height:1.6}
+.entry-teams .entry-team>div{min-width:0}
+.entry-team b{overflow-wrap:anywhere}
+@media(max-width:900px){.entry{gap:24px}.app-shell:not(.immersive-arena) .entry-form{padding:24px}}
+@media(max-width:740px){.entry{grid-template-columns:minmax(0,1fr);gap:24px;padding:18px 0}.app-shell:not(.immersive-arena) .entry-form{grid-row:1;padding:22px;border-radius:12px}.entry-teams{padding:0 4px}}
